@@ -1,26 +1,237 @@
-@import "tailwindcss";
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nfs-yellow: #DFFF00;
+  --nfs-black: #050505;
+  --nfs-dark-gray: #0a0a0a;
+  --nfs-gray: #1a1a1a;
+  --nfs-light-gray: #2a2a2a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--nfs-black);
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nfs-dark-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nfs-yellow);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5e600;
+}
+
+/* NFS Typography */
+.nfs-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nfs-text {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* Animated Grid Background */
+.grid-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.15;
+  background-image: 
+    linear-gradient(var(--nfs-yellow) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nfs-yellow) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% {
+    transform: perspective(500px) rotateX(60deg) translateY(0);
+  }
+  100% {
+    transform: perspective(500px) rotateX(60deg) translateY(50px);
+  }
+}
+
+/* Glow Effect */
+.glow {
+  box-shadow: 0 0 20px var(--nfs-yellow),
+              0 0 40px var(--nfs-yellow),
+              0 0 60px var(--nfs-yellow);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px var(--nfs-yellow),
+               0 0 20px var(--nfs-yellow),
+               0 0 30px var(--nfs-yellow);
+}
+
+/* Typing Animation */
+.typing-cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Word Scroll Animation */
+.word-scroll {
+  animation: scrollRight 0.3s ease-out;
+}
+
+@keyframes scrollRight {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Speedometer */
+.speedometer-needle {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom center;
+}
+
+/* Racing Lines */
+.racing-line {
+  position: absolute;
+  height: 2px;
+  background: var(--nfs-yellow);
+  animation: racingLine 2s linear infinite;
+}
+
+@keyframes racingLine {
+  0% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+}
+
+/* Button Styles */
+.nfs-button {
+  background: var(--nfs-yellow);
+  color: var(--nfs-black);
+  border: none;
+  padding: 12px 24px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.nfs-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(223, 255, 0, 0.4);
+}
+
+.nfs-button:active {
+  transform: translateY(0);
+}
+
+.nfs-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.nfs-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Stats Card */
+.stats-card {
+  background: var(--nfs-gray);
+  border: 2px solid var(--nfs-light-gray);
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  border-color: var(--nfs-yellow);
+  transform: translateY(-4px);
+}
+
+/* Achievement Badge */
+.achievement-badge {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nfs-gray);
+  border: 3px solid var(--nfs-yellow);
+}
+
+.achievement-badge.locked {
+  opacity: 0.3;
+  border-color: var(--nfs-light-gray);
+}
+
+/* Multiplayer Car */
+.racing-car {
+  width: 60px;
+  height: 30px;
+  background: var(--nfs-yellow);
+  clip-path: polygon(0 40%, 15% 0, 85% 0, 100% 40%, 100% 100%, 0 100%);
+  transition: transform 0.1s ease-out;
 }
